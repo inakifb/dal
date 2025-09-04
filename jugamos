@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <title>Tarde de Sexo</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+        body { font-family: Arial, Helvetica, sans-serif; margin: 24px; line-height: 1.4; color: #222; }
+        .step { display: none; }
+        .active { display: block; }
+        h1 { margin-top: 0; }
+        .grid { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin: 12px 0; }
+        button { padding: 10px 16px; border-radius: 8px; border: 1px solid#ccc; background: #f2f2f2; cursor: pointer; }
+        .muted { opacity: .8; font-size: .95em; color: #555; }
+        .final-note { margin-top: 12px; color: #b00; }
+    </style>
+</head>
+<body>
+    <div id="main-content" style="display: none;">
+        <h1>Tade de Sexo</h1>
+        <p class="muted">En base a tus desiciones, tenes 16 posibles finales.</p>
+
+        <div class="step" id="inicio">
+            <h2>Vos decidis</h2>
+            <div class="grid">
+                <button onclick="go('A')">▶ Con Amor</button>
+                <button onclick="go('B')">▶ Solo Sexo</button>
+            </div>
+        </div>
+
+        <div class="step" id="A">
+            <h2>Donde lo Hacemos</h2>
+            <div class="grid">
+                <button onclick="go('A1')">▶ En casa</button>
+                <button onclick="go('A2')">▶ Fuera de casa</button>
+            </div>
+        </div>
+
+        <div class="step" id="B">
+            <h2>Donde lo Hacemos</h2>
+            <div class="grid">
+                <button onclick="go('B1')">▶ En casa</button>
+                <button onclick="go('B2')">▶ En el telo</button>
+            </div>
+        </div>
+
+        <div class="step" id="A1">
+            <h2>Te doy un par de ideas</h2>
+            <div class="grid">
+                <button onclick="go('A1a')">▶ que sea a ciegas</button>
+                <button onclick="go('A1b')">▶ que no haya penetracion</button>
+            </div>
+        </div>
+
+        <div class="step" id="A2">
+            <h2>No tenes muchas opciones</h2>
+            <div class="grid">
+                <button onclick="go('A2a')">▶ auto</button>
+                <button onclick="go('A2b')">▶ otra opcion</button>
+            </div>
+        </div>
+
+        <div class="step" id="B1">
+            <h2>Es tu iniciativa</h2>
+            <div class="grid">
+                <button onclick="go('B1a')">▶ me atas</button>
+                <button onclick="go('B1b')">▶ haces un streptis</button>
+            </div>
+        </div>
+
+        <div class="step" id="B2">
+            <h2>Sexo oral hasta el telo, ojo lo que elegis</h2>
+            <div class="grid">
+                <button onclick="go('B2a')">▶ SI</button>
+                <button onclick="go('B2b')">▶ NO</button>
+            </div>
+        </div>
+
+        <div class="step" id="A1a">
+            <h2>No tenes mas opciones que estas</h2>
+            <div class="grid">
+                <button onclick="go('A1a1')">▶ con aceite</button>
+                <button onclick="go('A1a2')">▶ sin aceite</button>
+            </div>
+        </div>
+
+        <div class="step" id="A1b">
+            <h2>solo podemos usar</h2>
+            <div class="grid">
+                <button onclick="go('A1b1')">▶ bocas</button>
+                <button onclick="go('A1b2')">▶ manos</button>
+            </div>
+        </div>
+
+        <div class="step" id="A2a">
+            <h2>al costado de la ruta</h2>
+            <div class="grid">
+                <button onclick="go('A2a1')">▶ adentro</button>
+                <button onclick="go('A2a2')">▶ capot</button>
+            </div>
+        </div>
+
+        <div class="step" id="A2b">
+            <h2>en un baño publico</h2>
+            <div class="grid">
+                <button onclick="go('A2b1')">▶ sexo oral</button>
+                <button onclick="go('A2b2')">▶ un rapidito</button>
+            </div>
+        </div>
+
+        <div class="step" id="B1a">
+            <h2>No tenes mas opciones que estas</h2>
+            <div class="grid">
+                <button onclick="go('B1a1')">▶ en mi cara hasta acabar</button>
+                <button onclick="go('B1a2')">▶ me la chupas hasta acabar</button>
+            </div>
+        </div>
+
+        <div class="step" id="B1b">
+            <h2>No tenes mas opciones que estas</h2>
+            <div class="grid">
+                <button onclick="go('B1b1')">▶ te tocas hasta acabar</button>
+                <button onclick="go('B1b2')">▶ me tocas hasta acabar</button>
+            </div>
+        </div>
+
+        <div class="step" id="B2a">
+            <h2>imaginate si elegias no hacerlo en el camino</h2>
+            <div class="grid">
+                <button onclick="go('B2a1')">▶ sos mi p. y te hago lo que quiero</button>
+                <button onclick="go('B2a2')">▶ sos mi p. y pedis lo que quieras</button>
+            </div>
+        </div>
+
+        <div class="step" id="B2b">
+            <h2>hubieras preferido hacerlo en el camino</h2>
+            <div class="grid">
+                <button onclick="go('B2b1')">▶ me pedis por la cola</button>
+                <button onclick="go('B2b2')">▶ hoy te la pongo toda en la boca</button>
+            </div>
+        </div>
+
+        <div class="step" id="A1a1"><h2>P.D.: ambientaliza la casa</h2><p class="final-note">Con Amor – En casa – que sea a ciegas – con aceite.</p><button onclick="askPass('A1a1')">🔑 Reiniciar con contraseña</button></div>
+        <div class="step" id="A1a2"><h2>P.D.: ambientaliza la casa</h2><p class="final-note">Con Amor – En casa – que sea a ciegas – sin aceite.</p><button onclick="askPass('A1a2')">🔑 Reiniciar con contraseña</button></div>
+        <div class="step" id="A1b1"><h2>P.D.: acomodemos los espejos</h2><p class="final-note">Con Amor – En casa – que no haya penetración – solo podemos usar bocas.</p><button onclick="askPass('A1b1')">🔑 Reiniciar con contraseña</button></div>
+        <div class="step" id="A1b2"><h2>P.D.: acomodemos los espejos</h2><p class="final-note">Con Amor – En casa – que no haya penetración – solo podemos usar manos.</p><button onclick="askPass('A1b2')">🔑 Reiniciar con contraseña</button></div>
+        <div class="step" id="A2a1"><h2>P.D.: salimos a cenar - pollerita pero sin tanga</h2><p class="final-note">Con Amor – Fuera de casa – auto – adentro.</p><button onclick="askPass('A2a1')">🔑 Reiniciar con contraseña</button></div>
+        <div class="step" id="A2a2"><h2>P.D.: salimos a cenar - pollerita pero sin tanga</h2><p class="final-note">Con Amor – Fuera de casa – auto – capot.</p><button onclick="askPass('A2a2')">🔑 Reiniciar con contraseña</button></div>
+        <div class="step" id="A2b1"><h2>P.D.: salimos a cenar - pollerita pero sin tanga</h2><p class="final-note">Con Amor – Fuera de casa – otra opción – en un baño publico sexo oral.</p><button onclick="askPass('A2b1')">🔑 Reiniciar con contraseña</button></div>
+        <div class="step" id="A2b2"><h2>P.D.: salimos a cenar - pollerita pero sin tanga</h2><p class="final-note">Con Amor – Fuera de casa – otra opción – en un baño publico rapidito.</p><button onclick="askPass('A2b2')">🔑 Reiniciar con contraseña</button></div>
+        <div class="step" id="B1a1"><h2>P.D.: espejos - musica - velas</h2><p class="final-note">Solo Sexo – En casa – me atas – en mi cara hasta acabar.</p><button onclick="askPass('B1a1')">🔑 Reiniciar con contraseña</button></div>
+        <div class="step" id="B1a2"><h2>P.D.: espejos - musica - velas</h2><p class="final-note">Solo Sexo – En casa – me atas – me la chupas hasta acabar.</p><button onclick="askPass('B1a2')">🔑 Reiniciar con contraseña</button></div>
+        <div class="step" id="B1b1"><h2>P.D.: espejos - musica - velas</h2><p class="final-note">Solo Sexo – En casa – haces un streptis – te tocas hasta acabar.</p><button onclick="askPass('B1b1')">🔑 Reiniciar con contraseña</button></div>
+        <div class="step" id="B1b2"><h2>P.D.: espejos - musica - velas</h2><p class="final-note">Solo Sexo – En casa – haces un streptis – me tocas hasta acabar.</p><button onclick="askPass('B1b2')">🔑 Reiniciar con contraseña</button></div>
+        <div class="step" id="B2a1"><h2>P.D.: llevate un champagne</h2><p class="final-note">Solo Sexo – En el telo – Sexo oral hasta el telo SI – sos mi p. y te hago lo que quiero.</p><button onclick="askPass('B2a1')">🔑 Reiniciar con contraseña</button></div>
+        <div class="step" id="B2a2"><h2>P.D.: llevate un champagne</h2><p class="final-note">Solo Sexo – En el telo – Sexo oral hasta el telo SI – sos mi p. y pedis lo que quieras.</p><button onclick="askPass('B2a2')">🔑 Reiniciar con contraseña</button></div>
+        <div class="step" id="B2b1"><h2>P.D.: llevate un champagne</h2><p class="final-note">Solo Sexo – En el telo – Sexo oral hasta el telo NO – me pedis por la cola.</p><button onclick="askPass('B2b1')">🔑 Reiniciar con contraseña</button></div>
+        <div class="step" id="B2b2"><h2>P.D.: llevate un champagne</h2><p class="final-note">Solo Sexo – En el telo – Sexo oral hasta el telo NO – hoy te la pongo toda en la boca.</p><button onclick="askPass('B2b2')">🔑 Reiniciar con contraseña</button></div>
+    </div>
+
+    <script>
+        // LA CONTRASEÑA PARA ABRIR EL ARCHIVO - CAMBIALA AQUÍ
+        const openPassword = "tardesexy";
+
+        // Objeto de contraseñas para cada final
+        const passwords = {
+            'A1a1': 'final1',
+            'A1a2': 'final2',
+            'A1b1': 'final3',
+            'A1b2': 'final4',
+            'A2a1': 'final5',
+            'A2a2': 'final6',
+            'A2b1': 'final7',
+            'A2b2': 'final8',
+            'B1a1': 'final9',
+            'B1a2': 'final10',
+            'B1b1': 'final11',
+            'B1b2': 'final12',
+            'B2a1': 'final13',
+            'B2a2': 'final14',
+            'B2b1': 'final15',
+            'B2b2': 'final16'
+        };
+
+        // Función para mostrar un paso y ocultar los demás
+        function show(id) {
+            document.querySelectorAll('.step').forEach(step => {
+                step.classList.remove('active');
+            });
+            document.getElementById(id).classList.add('active');
+            localStorage.setItem('lastStep', id);
+        }
+
+        // Función para navegar y guardar el paso
+        function go(id) {
+            show(id);
+        }
+
+        // Función para pedir la contraseña de reinicio y volver al inicio
+        function askPass(finalId) {
+            const input = prompt("Ingresa la contraseña para reiniciar:");
+            if (input === passwords[finalId]) {
+                localStorage.removeItem('lastStep');
+                show('inicio');
+                alert("Contraseña correcta. Volviendo al inicio.");
+            } else {
+                alert("Contraseña incorrecta ❌");
+            }
+        }
+
+        // Lógica de contraseña para abrir el archivo
+        function checkOpenPassword() {
+            const passwordAttempt = prompt("Ingresa la contraseña para abrir este archivo:");
+            if (passwordAttempt === openPassword) {
+                document.getElementById('main-content').style.display = 'block';
+                // Mostrar la pantalla de inicio o el último paso guardado al cargar la página
+                const lastStep = localStorage.getItem('lastStep');
+                if (lastStep && passwords[lastStep]) {
+                    show(lastStep);
+                } else {
+                    show('inicio');
+                }
+            } else {
+                alert("Contraseña incorrecta ❌. El archivo no se abrirá.");
+                // Puedes recargar la página para volver a intentar
+                // location.reload();
+            }
+        }
+
+        window.onload = checkOpenPassword;
+    </script>
+</body>
+</html>
